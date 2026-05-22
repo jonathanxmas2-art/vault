@@ -1,65 +1,84 @@
-import Image from "next/image";
-
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="min-h-screen bg-black text-white">
+      {/* Navbar */}
+      <nav className="flex items-center justify-between px-8 py-5 border-b border-zinc-800">
+        <span className="text-2xl font-bold tracking-tight">VAULT</span>
+        <div className="flex items-center gap-6">
+          <a href="/browse" className="text-sm text-zinc-400 hover:text-white transition">Browse</a>
+          <a href="/sell" className="text-sm text-zinc-400 hover:text-white transition">Sell</a>
+          <a href="/login" className="text-sm text-zinc-400 hover:text-white transition">Log in</a>
+          <a href="/signup" className="text-sm bg-white text-black px-4 py-2 rounded-full font-medium hover:bg-zinc-200 transition">Sign up</a>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
+      </nav>
+
+      {/* Hero */}
+      <section className="flex flex-col items-center justify-center text-center px-6 py-32">
+        <h1 className="text-6xl font-bold tracking-tight max-w-3xl leading-tight">
+          The marketplace for serious collectors.
+        </h1>
+        <p className="mt-6 text-xl text-zinc-400 max-w-xl">
+          Buy and sell authenticated jerseys, hats, and tees. Every item graded. Every seller verified.
+        </p>
+        <div className="flex gap-4 mt-10">
+          <a href="/browse" className="bg-white text-black px-8 py-3 rounded-full font-semibold text-sm hover:bg-zinc-200 transition">
+            Browse now
           </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
+          <a href="/sell" className="border border-zinc-700 text-white px-8 py-3 rounded-full font-semibold text-sm hover:border-zinc-400 transition">
+            Start selling
           </a>
         </div>
-      </main>
-    </div>
-  );
+      </section>
+
+      {/* Categories */}
+      <section className="px-8 py-16 border-t border-zinc-800">
+        <h2 className="text-2xl font-bold mb-8">Shop by category</h2>
+        <div className="grid grid-cols-3 gap-4">
+          <div className="bg-zinc-900 rounded-2xl p-8 hover:bg-zinc-800 transition cursor-pointer">
+            <div className="text-4xl mb-4">🏈</div>
+            <div className="font-semibold text-lg">Jerseys</div>
+            <div className="text-zinc-400 text-sm mt-1">NFL, NBA, MLB, NHL & more</div>
+          </div>
+          <div className="bg-zinc-900 rounded-2xl p-8 hover:bg-zinc-800 transition cursor-pointer">
+            <div className="text-4xl mb-4">🧢</div>
+            <div className="font-semibold text-lg">Hats</div>
+            <div className="text-zinc-400 text-sm mt-1">Snapbacks, fitted, vintage</div>
+          </div>
+          <div className="bg-zinc-900 rounded-2xl p-8 hover:bg-zinc-800 transition cursor-pointer">
+            <div className="text-4xl mb-4">👕</div>
+            <div className="font-semibold text-lg">T-Shirts</div>
+            <div className="text-zinc-400 text-sm mt-1">Vintage tees, band tees, fan gear</div>
+          </div>
+        </div>
+      </section>
+
+      {/* Trust bar */}
+      <section className="px-8 py-16 border-t border-zinc-800">
+        <div className="grid grid-cols-3 gap-8 text-center">
+          <div>
+            <div className="text-3xl font-bold">100%</div>
+            <div className="text-zinc-400 text-sm mt-2">Condition graded listings</div>
+          </div>
+          <div>
+            <div className="text-3xl font-bold">Verified</div>
+            <div className="text-zinc-400 text-sm mt-2">Sellers only</div>
+          </div>
+          <div>
+            <div className="text-3xl font-bold">Secure</div>
+            <div className="text-zinc-400 text-sm mt-2">Payments via Stripe</div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="px-8 py-8 border-t border-zinc-800 text-zinc-500 text-sm flex justify-between">
+        <span>© 2025 Vault. All rights reserved.</span>
+        <div className="flex gap-6">
+          <a href="#" className="hover:text-white transition">About</a>
+          <a href="#" className="hover:text-white transition">Contact</a>
+          <a href="#" className="hover:text-white transition">Terms</a>
+        </div>
+      </footer>
+    </main>
+  )
 }
